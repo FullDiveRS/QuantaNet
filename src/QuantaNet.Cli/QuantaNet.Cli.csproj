@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>QuantaNet.Cli</RootNamespace>
+    <AssemblyName>QuantaNet.Cli</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../QuantaNet/QuantaNet.csproj" />
+    <ProjectReference Include="../QuantaNet.Compat/QuantaNet.Compat.csproj" />
+  </ItemGroup>
+
+</Project>

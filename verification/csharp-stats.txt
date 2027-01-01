@@ -1,0 +1,91 @@
+FILE tiny-q8_0.gguf
+T blk.0.attn_norm.bias ne=[64] type=0 n=64 sum=-1.2021061312E-001 absmax=1.3409382105E-001
+T blk.0.attn_norm.weight ne=[64] type=0 n=64 sum=6.4945410967E+001 absmax=1.0872586966E+000
+T blk.0.attn_output.bias ne=[64] type=0 n=64 sum=0.0000000000E+000 absmax=0.0000000000E+000
+T blk.0.attn_output.weight ne=[64,64] type=8 n=4096 sum=-7.2915339470E-001 absmax=7.2912216187E-002
+T blk.0.attn_qkv.bias ne=[192] type=0 n=192 sum=3.4151055645E-002 absmax=1.4088310301E-001
+T blk.0.attn_qkv.weight ne=[64,192] type=8 n=12288 sum=3.7134745121E+000 absmax=2.3000049591E-001
+T blk.0.ffn_down.bias ne=[64] type=0 n=64 sum=-2.9904185794E-007 absmax=1.1800447106E-001
+T blk.0.ffn_down.weight ne=[128,64] type=8 n=8192 sum=-1.1511006355E+000 absmax=1.0682487488E-001
+T blk.0.ffn_norm.bias ne=[64] type=0 n=64 sum=5.6068713457E-004 absmax=1.1392999440E-002
+T blk.0.ffn_norm.weight ne=[64] type=0 n=64 sum=6.4265905380E+001 absmax=1.0241746902E+000
+T blk.0.ffn_up.bias ne=[128] type=0 n=128 sum=-3.2140176826E-001 absmax=2.5874074548E-002
+T blk.0.ffn_up.weight ne=[64,128] type=8 n=8192 sum=-2.8563261032E-001 absmax=1.2632465363E-001
+T output_norm.bias ne=[64] type=0 n=64 sum=-1.1149773304E-001 absmax=1.2267566472E-001
+T output_norm.weight ne=[64] type=0 n=64 sum=8.9158162475E+001 absmax=2.4718465805E+000
+T position_embd.weight ne=[64,16] type=8 n=1024 sum=3.6933994293E-001 absmax=2.5725173950E-001
+T token_embd.weight ne=[64,221] type=8 n=14144 sum=2.1656365395E+000 absmax=5.8765792847E-001
+FILE tiny-q5_1.gguf
+T blk.0.attn_norm.bias ne=[64] type=0 n=64 sum=-1.2021061312E-001 absmax=1.3409382105E-001
+T blk.0.attn_norm.weight ne=[64] type=0 n=64 sum=6.4945410967E+001 absmax=1.0872586966E+000
+T blk.0.attn_output.bias ne=[64] type=0 n=64 sum=0.0000000000E+000 absmax=0.0000000000E+000
+T blk.0.attn_output.weight ne=[64,64] type=7 n=4096 sum=-6.9683456421E-001 absmax=7.2896957397E-002
+T blk.0.attn_qkv.bias ne=[192] type=0 n=192 sum=3.4151055645E-002 absmax=1.4088310301E-001
+T blk.0.attn_qkv.weight ne=[64,192] type=7 n=12288 sum=3.7188282013E+000 absmax=2.3010253906E-001
+T blk.0.ffn_down.bias ne=[64] type=0 n=64 sum=-2.9904185794E-007 absmax=1.1800447106E-001
+T blk.0.ffn_down.weight ne=[128,64] type=7 n=8192 sum=-1.2135095596E+000 absmax=1.0681152344E-001
+T blk.0.ffn_norm.bias ne=[64] type=0 n=64 sum=5.6068713457E-004 absmax=1.1392999440E-002
+T blk.0.ffn_norm.weight ne=[64] type=0 n=64 sum=6.4265905380E+001 absmax=1.0241746902E+000
+T blk.0.ffn_up.bias ne=[128] type=0 n=128 sum=-3.2140176826E-001 absmax=2.5874074548E-002
+T blk.0.ffn_up.weight ne=[64,128] type=7 n=8192 sum=-4.2025566101E-001 absmax=1.2622070312E-001
+T output_norm.bias ne=[64] type=0 n=64 sum=-1.1149773304E-001 absmax=1.2267566472E-001
+T output_norm.weight ne=[64] type=0 n=64 sum=8.9158162475E+001 absmax=2.4718465805E+000
+T position_embd.weight ne=[64,16] type=7 n=1024 sum=3.1749725342E-001 absmax=2.5728607178E-001
+T token_embd.weight ne=[64,221] type=7 n=14144 sum=2.2614135742E+000 absmax=5.8789062500E-001
+FILE tiny-q4_0.gguf
+T blk.0.attn_norm.bias ne=[64] type=0 n=64 sum=-1.2021061312E-001 absmax=1.3409382105E-001
+T blk.0.attn_norm.weight ne=[64] type=0 n=64 sum=6.4945410967E+001 absmax=1.0872586966E+000
+T blk.0.attn_output.bias ne=[64] type=0 n=64 sum=0.0000000000E+000 absmax=0.0000000000E+000
+T blk.0.attn_output.weight ne=[64,64] type=2 n=4096 sum=-8.3992385864E-001 absmax=7.2937011719E-002
+T blk.0.attn_qkv.bias ne=[192] type=0 n=192 sum=3.4151055645E-002 absmax=1.4088310301E-001
+T blk.0.attn_qkv.weight ne=[64,192] type=2 n=12288 sum=4.7239151001E+000 absmax=2.3010253906E-001
+T blk.0.ffn_down.bias ne=[64] type=0 n=64 sum=-2.9904185794E-007 absmax=1.1800447106E-001
+T blk.0.ffn_down.weight ne=[128,64] type=2 n=8192 sum=-1.0114936829E+000 absmax=1.0681152344E-001
+T blk.0.ffn_norm.bias ne=[64] type=0 n=64 sum=5.6068713457E-004 absmax=1.1392999440E-002
+T blk.0.ffn_norm.weight ne=[64] type=0 n=64 sum=6.4265905380E+001 absmax=1.0241746902E+000
+T blk.0.ffn_up.bias ne=[128] type=0 n=128 sum=-3.2140176826E-001 absmax=2.5874074548E-002
+T blk.0.ffn_up.weight ne=[64,128] type=2 n=8192 sum=-5.8783340454E-001 absmax=1.2622070312E-001
+T output_norm.bias ne=[64] type=0 n=64 sum=-1.1149773304E-001 absmax=1.2267566472E-001
+T output_norm.weight ne=[64] type=0 n=64 sum=8.9158162475E+001 absmax=2.4718465805E+000
+T position_embd.weight ne=[64,16] type=2 n=1024 sum=4.6464538574E-001 absmax=2.5732421875E-001
+T token_embd.weight ne=[64,221] type=2 n=14144 sum=1.5588531494E+000 absmax=5.8789062500E-001
+FILE tiny-f16.gguf
+T blk.0.attn_norm.bias ne=[64] type=0 n=64 sum=-1.2021061312E-001 absmax=1.3409382105E-001
+T blk.0.attn_norm.weight ne=[64] type=0 n=64 sum=6.4945410967E+001 absmax=1.0872586966E+000
+T blk.0.attn_output.bias ne=[64] type=0 n=64 sum=0.0000000000E+000 absmax=0.0000000000E+000
+T blk.0.attn_output.weight ne=[64,64] type=1 n=4096 sum=-7.1451056004E-001 absmax=7.2937011719E-002
+T blk.0.attn_qkv.bias ne=[192] type=0 n=192 sum=3.4151055645E-002 absmax=1.4088310301E-001
+T blk.0.attn_qkv.weight ne=[64,192] type=1 n=12288 sum=3.7523459196E+000 absmax=2.3010253906E-001
+T blk.0.ffn_down.bias ne=[64] type=0 n=64 sum=-2.9904185794E-007 absmax=1.1800447106E-001
+T blk.0.ffn_down.weight ne=[128,64] type=1 n=8192 sum=-1.1478037238E+000 absmax=1.0681152344E-001
+T blk.0.ffn_norm.bias ne=[64] type=0 n=64 sum=5.6068713457E-004 absmax=1.1392999440E-002
+T blk.0.ffn_norm.weight ne=[64] type=0 n=64 sum=6.4265905380E+001 absmax=1.0241746902E+000
+T blk.0.ffn_up.bias ne=[128] type=0 n=128 sum=-3.2140176826E-001 absmax=2.5874074548E-002
+T blk.0.ffn_up.weight ne=[64,128] type=1 n=8192 sum=-3.0986946821E-001 absmax=1.2622070312E-001
+T output_norm.bias ne=[64] type=0 n=64 sum=-1.1149773304E-001 absmax=1.2267566472E-001
+T output_norm.weight ne=[64] type=0 n=64 sum=8.9158162475E+001 absmax=2.4718465805E+000
+T position_embd.weight ne=[64,16] type=1 n=1024 sum=3.5725367069E-001 absmax=2.5732421875E-001
+T token_embd.weight ne=[64,221] type=1 n=14144 sum=2.1378203630E+000 absmax=5.8789062500E-001
+FILE hf-bundle/model.safetensors
+T token_embd.weight qnp n=14144 sum=2.1078202687E+000 absmax=5.8767837286E-001 method=NF4 ratio=7.1
+R token_embd.weight bytes n=7988 sum=962586 absmax=255
+T position_embd.weight qnp n=1024 sum=7.1986791166E-001 absmax=2.5729241967E-001 method=NF4 ratio=6.8
+R position_embd.weight bytes n=608 sum=71648 absmax=253
+T blk.0.attn_norm.weight F32 n=64 sum=6.4945410967E+001 absmax=1.0872586966E+000
+T blk.0.attn_norm.bias F32 n=64 sum=-1.2021061312E-001 absmax=1.3409382105E-001
+T blk.0.attn_qkv.weight qnp n=12288 sum=4.4913182214E+000 absmax=2.3004275560E-001 method=NF4 ratio=7.1
+R blk.0.attn_qkv.weight bytes n=6944 sum=849089 absmax=255
+T blk.0.attn_qkv.bias F32 n=192 sum=3.4151055645E-002 absmax=1.4088310301E-001
+T blk.0.attn_output.weight qnp n=4096 sum=-7.9287749203E-001 absmax=7.2910420597E-002 method=NF4 ratio=7.0
+R blk.0.attn_output.weight bytes n=2336 sum=276470 absmax=255
+T blk.0.attn_output.bias F32 n=64 sum=0.0000000000E+000 absmax=0.0000000000E+000
+T blk.0.ffn_norm.weight F32 n=64 sum=6.4265905380E+001 absmax=1.0241746902E+000
+T blk.0.ffn_norm.bias F32 n=64 sum=5.6068713457E-004 absmax=1.1392999440E-002
+T blk.0.ffn_up.weight qnp n=8192 sum=-1.7470147274E-001 absmax=1.2627544999E-001 method=NF4 ratio=7.1
+R blk.0.ffn_up.weight bytes n=4640 sum=555498 absmax=254
+T blk.0.ffn_up.bias F32 n=128 sum=-3.2140176826E-001 absmax=2.5874074548E-002
+T blk.0.ffn_down.weight qnp n=8192 sum=-1.0313663920E+000 absmax=1.0681044310E-001 method=NF4 ratio=7.1
+R blk.0.ffn_down.weight bytes n=4640 sum=559407 absmax=255
+T blk.0.ffn_down.bias F32 n=64 sum=-2.9904185794E-007 absmax=1.1800447106E-001
+T output_norm.weight F32 n=64 sum=8.9158162475E+001 absmax=2.4718465805E+000
+T output_norm.bias F32 n=64 sum=-1.1149773304E-001 absmax=1.2267566472E-001

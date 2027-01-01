@@ -19,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Portions of this software (the QuantRunner .qw container format QWR1, the
+QuantFormat ids, the TRI / I8_BLK / B1 / B1X / T1E / T1E_LO kernels, the rANS
+entropy coder, the canonical tensor-name scheme and the synthetic-model builder)
+are ported from QuantRunner (https://github.com/FullDiveRS/QauntRunner), MIT
+licensed, with the explicit permission of FullDiveRS. The GGML block layouts
+are compatible with the llama.cpp open-source format specification.

@@ -1,0 +1,18 @@
+# K-quant external verification (gguf-py = llama.cpp's reference reader)
+
+Files: samples/tiny-q6_k.gguf, samples/tiny-q4_k.gguf
+(tiny GPT-2-style transformer, dim 256, ffn 512, trained 250 steps in-CLI; all six 2-D
+weights super-block quantized, 1-D norms/biases F32)
+
+Method: QuantaNet's GgufReader dequantization vs gguf-py's reference
+`gguf.dequantize` on the same file bytes — per-tensor element count, sum and absmax
+compared within 1e-3 relative tolerance.
+
+Result: 32 tensors checked (16 per file), 0 mismatches.
+
+Additionally, quantizer bit-exactness was verified against the VERBATIM llama.cpp C
+reference (ggml/src/ggml-quants.c quantize_row_q{2,4,6}_K_ref compiled with gcc):
+- 8 super-blocks × 8 data patterns (gaussian / uniform / constant / zeros / 80σ /
+  1e-5σ / sparse / ±5 outliers) → 3,456 bytes, all BIT-EXACT vs the C output
+- the same reference bytes are pinned into the selftest
+  (gguf-kquant-bit-exact-and-roundtrip), so any future regression fails the suite.

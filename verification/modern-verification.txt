@@ -1,0 +1,34 @@
+# Modern verification round (QuantNet facade / QuantRunner-style commands / cognify exporter)
+
+## gguf-py external cross-check (reference llama.cpp reader library)
+
+Files:
+- samples/yume.cognify.gguf      — cognify-architecture mind archive (custom arch, RL tables, 55 metadata keys)
+- samples/yume-llamacpp.gguf     — the same mind as a stock-gpt2 GGUF
+- samples/synthetic.gguf         — quantanet synthesize (dim 256, Q6_K, seeded, untrained)
+- samples/synthetic-q4k.gguf     — quantanet requant of synthetic.gguf q6_k → q4_k (918,336 → 637,440 bytes, 1.44x)
+
+Method: every tensor dequantized with gguf-py's reference `dequantize` and compared
+value-for-value (atol 1e-6) against QuantaNet's own dequantization (captured via
+`quantanet convert` into plain-F32 safetensors).
+
+Result: **90/90 tensors match, 0 mismatches** (18 cognify incl. RL tables +
+16 gpt2 twin + 28 synthetic Q6_K + 28 requanted Q4_K). All cognify metadata keys
+present; tokenizer.chat_template contains the enable_thinking hook.
+
+## Selftest suite: 20/20
+
+New tests:
+- gguf-load-and-run — exported GGUF reloads into a runnable transformer; greedy
+  top-1 identical to the in-memory model on 3 prompts; next-token distributions
+  cosine >= 0.999 (Q8_0 storage).
+- cognify-export-bundle — all 11 bundle files written; archive metadata (thinking,
+  personality, capabilities, tools, sampling, chat template) roundtrips; RL tables
+  have vocab-length tensors; the archive RELOADS AND RUNS; an F32 cognify archive
+  reproduces the live model's top-3 exactly (bit-faithful reload).
+- requant-analyze-convert — q6_k → q4_k shrinks; --only/--exclude honor regexes;
+  tokenizer metadata preserved; analyze JSON parses and its recommendations feed
+  requant --from-report; gguf → safetensors → gguf preserves 1-D F32 exactly and
+  2-D tensors at cosine >= 0.999.
+- synthesize-and-bench — same seed ⇒ byte-identical weights; synthetic model runs;
+  bench rows positive; unknown ggml type rejected.

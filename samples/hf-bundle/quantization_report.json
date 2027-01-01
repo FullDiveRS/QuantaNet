@@ -1,0 +1,59 @@
+{
+  "method": "nf4",
+  "tensors": [
+    {
+      "tensor": "token_embd.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 7988,
+      "mse": 7.719923043764071E-05,
+      "max_abs_error": 0.07855367660522461,
+      "snr_db": 20.30029080375634,
+      "cosine_similarity": 0.9953328791193604
+    },
+    {
+      "tensor": "position_embd.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 608,
+      "mse": 2.0356283724654498E-05,
+      "max_abs_error": 0.03400960564613342,
+      "snr_db": 20.0396454270119,
+      "cosine_similarity": 0.9950335206026185
+    },
+    {
+      "tensor": "blk.0.attn_qkv.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 6944,
+      "mse": 1.5406934855031896E-05,
+      "max_abs_error": 0.03157404065132141,
+      "snr_db": 20.82438881154362,
+      "cosine_similarity": 0.9958747125926463
+    },
+    {
+      "tensor": "blk.0.attn_output.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 2336,
+      "mse": 3.2650805474904034E-06,
+      "max_abs_error": 0.008368074893951416,
+      "snr_db": 20.799945989558523,
+      "cosine_similarity": 0.9958485452484828
+    },
+    {
+      "tensor": "blk.0.ffn_up.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 4640,
+      "mse": 5.305578547514041E-06,
+      "max_abs_error": 0.015817448496818542,
+      "snr_db": 20.697539879015245,
+      "cosine_similarity": 0.9957334154287485
+    },
+    {
+      "tensor": "blk.0.ffn_down.weight",
+      "result": "nf4 (g=64)",
+      "bytes": 4640,
+      "mse": 5.102463544295945E-06,
+      "max_abs_error": 0.01243569701910019,
+      "snr_db": 20.694146224511915,
+      "cosine_similarity": 0.9957336572447498
+    }
+  ]
+}
