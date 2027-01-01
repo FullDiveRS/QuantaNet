@@ -1,3 +1,5 @@
+## this project was made by GLM 5.3 FLASH, you may use it, study it or fork it as long as it retains the MIT license
+
 # QuantaNet — Experimental C# AI model library with extreme quantization
 
 Home repo: https://github.com/FullDiveRS/QuantaNet · FullDiveRS · MIT licensed.
