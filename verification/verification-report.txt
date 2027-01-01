@@ -1,0 +1,14 @@
+== /tmp/extcheck/tiny-q8_0.gguf: 16 tensors, arch=<bound method ReaderField.contents of ReaderField(offset=24, name='general.architecture', parts=[memmap([20], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46,  97, 114,  99, 104, 105,
+        116, 101,  99, 116, 117, 114, 101], dtype=uint8), memmap([8], dtype=uint32), memmap([4], dtype=uint64), memmap([103, 112, 116,  50], dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])>
+  tiny-q8_0.gguf: 16 tensors cross-checked
+== /tmp/extcheck/tiny-q4_0.gguf: 16 tensors, arch=<bound method ReaderField.contents of ReaderField(offset=24, name='general.architecture', parts=[memmap([20], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46,  97, 114,  99, 104, 105,
+        116, 101,  99, 116, 117, 114, 101], dtype=uint8), memmap([8], dtype=uint32), memmap([4], dtype=uint64), memmap([103, 112, 116,  50], dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])>
+  tiny-q4_0.gguf: 16 tensors cross-checked
+== /tmp/extcheck/tiny-q5_1.gguf: 16 tensors, arch=<bound method ReaderField.contents of ReaderField(offset=24, name='general.architecture', parts=[memmap([20], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46,  97, 114,  99, 104, 105,
+        116, 101,  99, 116, 117, 114, 101], dtype=uint8), memmap([8], dtype=uint32), memmap([4], dtype=uint64), memmap([103, 112, 116,  50], dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])>
+  tiny-q5_1.gguf: 16 tensors cross-checked
+== hf-bundle/model.safetensors: 16 tensors (official safetensors reader)
+   metadata: {'quantanet.architecture': 'QuantaNetTinyGPT', 'quantanet.method': 'nf4', 'quantanet.tensor_count': '16', 'format': 'quantanet-qnp-v1'}
+   16 tensors cross-checked (QNP payloads byte-compared, F32 value-compared)
+
+EXTERNAL VERIFICATION: 64 tensors checked, 0 mismatches

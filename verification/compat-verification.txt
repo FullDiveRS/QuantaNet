@@ -1,0 +1,32 @@
+# Compat library + QuantizationType enum verification round
+
+## Selftest suite: 26/26 (20 core + 6 compat)
+- qw-quantize-roundtrip-and-groups — per-group formats (--fmt/--qattn/--qffn/--qhead)
+  honored in the .qw container; 1-D tensors stay F32; tokenizer + dims metadata preserved;
+  element counts verified on reload.
+- qw-requant-convert-run — .qw q8_0 → q4_k shrinks 1.85×; dry-run plan equals the real run;
+  .qw → GGUF converts and RUNS; .qw → safetensors (F16 payload) reloads at cosine ≥ 0.999.
+- qw-analyze-ladder-and-from-report — analyze matrix includes the QuantRunner ladder
+  (tri/b1/b1x/t1e/t1e_lo) with MEASURED relL2 and byte counts; JSON parses;
+  requant --from-report applies the plan (output within 8 KB of the recommendation).
+- qw-synthesize-info-run — seeded synthesis byte-deterministic; runs straight from the
+  container; info prints a real parameter budget (bpw from actual bytes); the --glm5
+  guard throws NotSupportedException with an honest message.
+- cognify-mind-export-surface — Mind/MindExporter compat API: cognify archive (loads and
+  runs via QuantNet.LoadGguf), llama.cpp twin, full bundle (11 files; WriteScripts=false
+  omits the recipes), sharded safetensors + index.json (SafetensorsSplit=2), tokenizer.json,
+  GenerateChatTemplate with enable_thinking.
+- qr-format-map-and-enum-paths — QrFormat map (tri→Ternary g32, b1→Binary, b1x→Binary g64,
+  t1e→Ternary g64, t1e_lo→Ternary g128); unknown names rejected; QuantizationType parse/
+  TryParse/Name/ResolvePath verified, incl. the user-facing one-liner path
+  "tiny-{quantization_type}.gguf" → tiny-Q4_K.gguf.
+
+## gguf-py external cross-check
+- qw→gguf converted file: 16/16 tensors match gguf-py reference dequantize (atol 1e-6).
+- compat cognify archive: 18/18 tensors match, metadata verified (thinking.level=low,
+  name=yume, personality.curiosity=0.7 float KV, cognify.rl.* tables present).
+
+## CLI end-to-end
+qw-quantize (625,083 B, max relL2 0.0053) → qw-info (8.64 bpw) → qw-requant (1.85×
+smaller, gated relL2 0.2) → qw-convert → qw-run (loads in 61 ms, samples) — plus
+cognify-export writing the full bundle and self-testing the archive inline.

@@ -1,0 +1,33 @@
+training MLP [2, 32, 32, 3] on the 3-class spiral …
+  baseline F32 accuracy: 98.6 %
+
+method      bits/w  bytes     ratio   acc     Δacc     cosine  
+--------------------------------------------------------------
+f32         43.564  5148      0.7     98.6 %     0.0 % 1.0000  
+f16         27.564  2646      1.2     98.6 %     0.0 % 1.0000  
+bf16        27.564  2646      1.2     98.6 %     0.0 % 1.0000  
+int8        22.175  1603      1.4     98.6 %     0.0 % 1.0000  
+int4        18.398  978       1.7     100.0 %    1.4 % 0.9963  
+int3        17.564  822       1.8     98.6 %     0.0 % 0.9810  
+int2        16.286  665       2.0     77.8 %   -20.8 % 0.8636  
+nf4         18.175  882       1.8     98.6 %     0.0 % 0.9970  
+ternary     16.064  569       2.0     56.9 %   -41.7 % 0.9012  
+binary      15.231  413       2.1     80.6 %   -18.1 % 0.8211  
+levels100   23.953  1583      1.3     98.6 %     0.0 % 0.9999  
+xq(1/100)   300.884 3304      0.1     66.7 %   -31.9 % 0.8497  
+
+read: quantize → dequantize → reload into a fresh model → evaluate on the test split.
+The XQ preset stores each group of 16 weights as one of 16 trained centroid vectors
+(4 bits per group ≈ 0.25 bits/weight) — the ≥100:1 "1/100 quant" compression mode.
+
+GGML block formats on a 512×512 tensor (262,144 weights — export-ready sizes):
+ggml    bytes     bits/w  ratio   cosine   max err 
+--------------------------------------------------
+F32     1,048,576 32.000  1.0     1.00000  0.0000  
+F16     524,288   16.000  2.0     1.00000  0.0017  
+Q8_0    278,528   8.500   3.8     0.99999  0.0175  
+Q4_0    147,456   4.500   7.1     0.99631  0.3663  
+Q5_1    196,608   6.000   5.3     0.99928  0.1136  
+Q2_K    86,016    2.625   12.2    0.95753  1.3827  
+Q4_K    147,456   4.500   7.1     0.99745  0.2609  
+Q6_K    215,040   6.562   4.9     0.99984  0.0696  

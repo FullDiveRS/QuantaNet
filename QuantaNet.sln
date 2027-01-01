@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5BFD29D5-C2A3-4535-AB72-EF12F91C31D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuantaNet", "src\QuantaNet\QuantaNet.csproj", "{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuantaNet.Cli", "src\QuantaNet.Cli\QuantaNet.Cli.csproj", "{1077FEEE-C7B7-44DC-95C8-05704B57A158}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuantaNet.Compat", "src\QuantaNet.Compat\QuantaNet.Compat.csproj", "7A3C51D2-8B44-4E19-9C2F-6D91A0E5B7F8"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1077FEEE-C7B7-44DC-95C8-05704B57A158}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		7A3C51D2-8B44-4E19-9C2F-6D91A0E5B7F8.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1077FEEE-C7B7-44DC-95C8-05704B57A158}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		7A3C51D2-8B44-4E19-9C2F-6D91A0E5B7F8.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1077FEEE-C7B7-44DC-95C8-05704B57A158}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		7A3C51D2-8B44-4E19-9C2F-6D91A0E5B7F8.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1077FEEE-C7B7-44DC-95C8-05704B57A158}.Release|Any CPU.Build.0 = Release|Any CPU
+		7A3C51D2-8B44-4E19-9C2F-6D91A0E5B7F8.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4B8BAE1F-EF11-44EC-A441-1A07C9372BD1} = {5BFD29D5-C2A3-4535-AB72-EF12F91C31D1}
+		{1077FEEE-C7B7-44DC-95C8-05704B57A158} = {5BFD29D5-C2A3-4535-AB72-EF12F91C31D1}
+	EndGlobalSection
+EndGlobal

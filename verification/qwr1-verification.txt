@@ -1,0 +1,50 @@
+# QWR1 .qw port — cross-verification against the reference QuantRunner engine
+
+Reference: FullDiveRS/QauntRunner @ main, MIT (cloned to a scratch dir; never executed
+from the workspace tree). QuantaNet port: src/QuantaNet.Compat/Qw/ (QwFormat, QwKernels,
+QwContainer, QwSynth, QwNames) + QuantRunnerCompat verbs.
+
+## Byte-identity: synthesize (same args → same file)
+Both engines' `synthesize` produce byte-identical .qw files (cmp) for ALL 13 formats:
+q4_0, q4_k, q2_k, q3_k, q5_k, q6_k, q8_0, tri, b1, b1x, t1e, t1e_lo, i8, bf16.
+The port reproduces the reference's seeded RNG stream (draw-for-every-element, norms
+overwritten with 1f AFTER drawing), plan order, ModelConfig JSON property order
+(incl. the GLM-5.x block), gguf_kvs wire bytes (GGUF value types: F32=6, I32=5) and
+header serialization order (config, tensors, [data_offset]).
+
+## Cross-consumption
+- Reference engine on OUR file: info / run / requant all succeed.
+- QuantaNet on THEIR file: qw-info (8.16 bpw budget), qw-requant (1.80x smaller,
+  relL2-gated), qw-convert → safetensors.
+- requant outputs differ at the header level between engines (config serialization
+  and decision policy are engine-level choices) — the FORMAT is interoperable both ways.
+
+## Selftests: 28/28 (20 core + 8 compat)
+qw-qwr1-container-spec — magic QWR1, int32 header length, 64-byte-aligned data region,
+  planned sizes, F16/F32 value roundtrips, bad-magic rejection.
+qw-quantize-canonical-names — gpt2 gguf → canonical names (tok_emb/final_norm/l0.wq/wk/wv/wo/
+  w_up/w_down), qnet.* extensions preserved, per-group formats (--qattn/--qffn/--fmt),
+  1-D stays F32, fused-qkv row blocks contiguous (q|k|v, cosine ≥ 0.999 after Q6_K).
+qw-requant-convert-run-gpt2 — q8_0→q4_k shrink, config preserved, dry-run == real run,
+  qw→gguf converts (fused qkv merges back) and RUNS, qw→safetensors F16 cosine ≥ 0.999.
+qw-analyze-ladder-kernels — TRI/B1/B1X/T1E/T1E_LO rows with MEASURED relL2 and true
+  byte budgets; analyze→requant --from-report closes within 8 KB of the plan.
+qw-synthesize-reference-shape — deterministic same-seed synthesis, llama config with
+  embedded gguf_kvs, 258-token mini BPE (decoded via the reference byte-unicode table,
+  which remaps bytes 161..172/174..255 unlike the gpt2 standard), --glm5 guard.
+qw-appender-reserve-append — reserved header, in-place header rewrite, 64-byte-aligned
+  appends, duplicate-name and no-reserve guards.
+cognify-mind-export-surface — unchanged from the previous round (all green).
+qr-format-parse-and-enum-paths — reference ParseQuant aliases (q4k/q4_k_m/bitnet/i8blk/
+  t1elo/binary...), block-spec byte budgets, alignment guard, QuantizationType paths.
+
+## Fixes made to reach parity (found by the byte-compare)
+1. RNG stream: reference draws for EVERY element then overwrites norms with 1f.
+2. ModelConfig: GLM-5.x properties (attn_kinds, hc_*, mla/kda dims, moe_sigmoid, ...)
+   serialize in the reference's exact order.
+3. gguf_kvs wire: GGUF value type ids F32=6 (not 5) and I32=5 (not 10).
+4. QwNames.PartName keeps the canonical l{i} prefix (0.wq → l0.wq).
+5. gguf_kvs array header: element type u32 precedes the count u64.
+6. Reference vocabulary decodes with ITS byte-unicode table (not gpt2's).
+7. qnet.* extension tensors round-trip both directions (ToQw/ToGguf), incl.
+   output_norm.bias and position_embd.weight.

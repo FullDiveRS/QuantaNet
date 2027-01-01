@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>QuantaNet</RootNamespace>
+    <Description>Compatibility layer for Cognify (Mind/MindExporter) and QuantRunner (verb API + .qw container) over QuantaNet.</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuantaNet\QuantaNet.csproj" />
+  </ItemGroup>
+
+</Project>
